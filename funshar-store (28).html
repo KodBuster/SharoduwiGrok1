@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ШАРОДУВЫ — Гелиевые шары и композиции • Доставка 1–2 часа</title>
+    <meta name="description" content="Премиальные гелиевые шары, композиции и арки с доставкой за 1–2 часа в Раменском районе и Жуковском. Яркие моменты для мам и семей.">
+    <meta name="theme-color" content="#FF2D95">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        :root {
+            --accent: #FF2D95;
+            --cream: #FDF8F3;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            line-height: 1.05;
+        }
+
+        /* Старый marquee удалён — теперь используем плавающие бейджи */
+
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            will-change: transform, opacity;
+            opacity: 0;
+            transform: translateY(28px) scale(0.985);
+            touch-action: manipulation;
+        }
+        
+        .product-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px) scale(1);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.15);
+        }
+        
+        .product-card .media-container {
+            overflow: hidden;
+            border-radius: 1.25rem 1.25rem 0 0;
+        }
+        
+        .product-card img,
+        .product-card video {
+            transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1), 
+                        opacity 0.4s ease;
+            will-change: transform;
+            display: block;
+            backface-visibility: hidden;
+        }
+        
+        .product-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* === Красивая CSS анимация видео при наведении === */
+        .product-card:hover video {
+            animation: videoSlowZoom 7.5s cubic-bezier(0.45, 0.0, 0.55, 1) infinite alternate;
+            transform: scale(1.04);
+        }
+        
+        @keyframes videoSlowZoom {
+            0%   { transform: scale(1.02); }
+            100% { transform: scale(1.13); }
+        }
+        
+        .product-card video {
+            opacity: 0.92;
+        }
+        
+        .product-card:hover video {
+            opacity: 1;
+        }
+
+        .section-header {
+            font-size: 2.25rem;
+            line-height: 1.1;
+            font-weight: 700;
+            letter-spacing: -.025em;
+        }
+
+        .premium-shadow {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+        }
+
+        .pill-btn {
+            transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+            font-weight: 600;
+            letter-spacing: -.01em;
+        }
+        
+        .pill-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 15px -3px rgb(249 168 212 / 0.3), 
+                        0 4px 6px -4px rgb(249 168 212 / 0.3),
+                        0 0 0 3px rgba(255, 45, 149, 0.15);
+        }
+        
+        .pill-btn:active {
+            transform: scale(0.985);
+        }
+
+        .filter-tab {
+            transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+            white-space: nowrap;
+        }
+        
+        .filter-tab.active {
+            background-color: #FF2D95;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgb(255 45 149 / 0.3);
+            transform: translateY(-1px);
+        }
+
+        .modal {
+            animation: modalEnter 0.25s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+        
+        @keyframes modalEnter {
+            from {
+                opacity: 0;
+                transform: scale(0.96) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .cart-sidebar {
+            transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+            box-shadow: -25px 0 50px -12px rgb(0 0 0 / 0.25);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .balloon-float {
+            animation: balloonFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes balloonFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .floating-badge {
+            animation: floatBadge 3.2s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .will-change-transform {
+            will-change: transform;
+        }
+
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes gentleRock {
+            0%, 100% { transform: rotate(-2.5deg); }
+            50% { transform: rotate(2.5deg); }
+        }
+
+        /* Анимация открытия модального окна */
+        .modal-fade {
+            animation: modalFadeIn 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        .modal-fade > div:last-child {
+            animation: modalContentScale 0.25s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes modalContentScale {
+            from { 
+                opacity: 0; 
+                transform: scale(0.96) translateY(10px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: scale(1) translateY(0); 
+            }
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.2s ease;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #FF2D95;
+            transition: width 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .product-grid {
+            scrollbar-width: none;
+        }
+        
+        .product-grid::-webkit-scrollbar {
+            display: none;
+        }
+
+        .premium-gradient {
+            background: linear-gradient(135deg, #FF2D95 0%, #FF6B6B 100%);
+        }
+
+        @keyframes floato {
+            0%, 100% { transform: translateY(-0.08em); }
+            50% { transform: translateY(-0.2em); }
+        }
+        .logo-o {
+            display: inline-block;
+            animation: floato 3.8s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { opacity: 0.85; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes badgeBreath {
+            0%, 100% { box-shadow: 0 0 25px rgba(255,45,149,0.3); }
+            50% { box-shadow: 0 0 40px rgba(255,45,149,0.5); }
+        }
+    </style>
+</head>
+<body class="bg-[#FDF8F3] text-gray-900 antialiased">
+
+    <!-- Top Benefits Bar (плавающие бейджи вместо бегущей строки) -->
+    <div class="bg-[#FDF8F3] border-b border-gray-100 py-2.5 md:py-3 z-50 relative">
+        <div class="max-w-screen-2xl mx-auto px-4 md:px-6 flex flex-wrap justify-center items-center gap-x-3 md:gap-x-5 gap-y-2">
+            <div class="floating-badge flex items-center gap-x-2 bg-white px-3 md:px-4 py-1 md:py-1.5 rounded-2xl text-xs md:text-sm font-medium text-gray-800 shadow-sm border border-gray-100">
+                <i class="fa-solid fa-truck-fast text-[#FF2D95]"></i>
+                <span>Доставка за 1–2 часа</span>
+            </div>
+            <div class="floating-badge flex items-center gap-x-2 bg-white px-4 py-1.5 rounded-2xl text-sm font-medium text-gray-800 shadow-sm border border-gray-100" style="animation-delay: 400ms;">
+                <i class="fa-solid fa-clock text-[#FF2D95]"></i>
+                <span>Шары летают 2+ дня</span>
+            </div>
+            <div class="floating-badge flex items-center gap-x-2 bg-white px-4 py-1.5 rounded-2xl text-sm font-medium text-gray-800 shadow-sm border border-gray-100" style="animation-delay: 800ms;">
+                <i class="fa-solid fa-gem text-[#FF2D95]"></i>
+                <span>Премиум гелий</span>
+            </div>
+            <div class="floating-badge flex items-center gap-x-2 bg-white px-4 py-1.5 rounded-2xl text-sm font-medium text-gray-800 shadow-sm border border-gray-100" style="animation-delay: 1200ms;">
+                <i class="fa-solid fa-camera text-[#FF2D95]"></i>
+                <span>Фото перед доставкой</span>
+            </div>
+            <div class="floating-badge flex items-center gap-x-2 bg-white px-4 py-1.5 rounded-2xl text-sm font-medium text-gray-800 shadow-sm border border-gray-100" style="animation-delay: 1600ms;">
+                <i class="fa-solid fa-shield-halved text-[#FF2D95]"></i>
+                <span>100% гарантия качества</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-lg border-b border-gray-100">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-6 lg:px-10 h-20 flex items-center justify-between">
+                <!-- Logo: ШАРОДУВЫ (цветная версия) -->
+                <div class="flex items-center gap-x-2.5">
+                    <div style="font-family: 'Rubik', system-ui, -apple-system, sans-serif; font-weight: 800; font-size: 22px; line-height: 1; letter-spacing: -.01em; display:flex; align-items:center; gap:0;">
+                        <span style="color:#F5B82E;">Ш</span>
+                        <span style="color:#8F5BD9;">А</span>
+                        <span style="color:#F2772E;">Р</span>
+                        <span style="color:#2D9CDB;" class="logo-o">О</span>
+                        <span style="color:#C94FB8;">Д</span>
+                        <span style="color:#2FB7A0;">У</span>
+                        <span style="color:#3D6FE0;">В</span>
+                        <span style="color:#F5B82E;">Ы</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation (balloon style - brand red) -->
+                <nav class="hidden md:flex items-center gap-x-8 text-sm font-bold">
+                    <a href="#collections" onclick="document.getElementById('collections').scrollIntoView({ behavior: 'smooth' })" class="nav-link flex gap-[1px]">
+                        <span style="color:#FF2D95;">К</span>
+                        <span style="color:#E61A7E;">о</span>
+                        <span style="color:#FF2D95;">л</span>
+                        <span style="color:#E61A7E;">л</span>
+                        <span style="color:#FF2D95;">е</span>
+                        <span style="color:#E61A7E;">к</span>
+                        <span style="color:#FF2D95;">ц</span>
+                        <span style="color:#E61A7E;">и</span>
+                        <span style="color:#FF2D95;">и</span>
+                    </a>
+                    <a href="#how" onclick="document.getElementById('how').scrollIntoView({ behavior: 'smooth' })" class="nav-link flex gap-[1px]">
+                        <span style="color:#FF2D95;">К</span>
+                        <span style="color:#E61A7E;">а</span>
+                        <span style="color:#FF2D95;">к</span>
+                        <span style="color:#E61A7E; margin-left:3px;">э</span>
+                        <span style="color:#FF2D95;">т</span>
+                        <span style="color:#E61A7E;">о</span>
+                        <span style="color:#FF2D95;">р</span>
+                        <span style="color:#E61A7E;">а</span>
+                        <span style="color:#FF2D95;">б</span>
+                        <span style="color:#E61A7E;">о</span>
+                        <span style="color:#FF2D95;">т</span>
+                        <span style="color:#E61A7E;">а</span>
+                        <span style="color:#FF2D95;">е</span>
+                        <span style="color:#E61A7E;">т</span>
+                    </a>
+                    <a href="#why" onclick="document.getElementById('why').scrollIntoView({ behavior: 'smooth' })" class="nav-link flex gap-[1px]">
+                        <span style="color:#FF2D95;">П</span>
+                        <span style="color:#E61A7E;">о</span>
+                        <span style="color:#FF2D95;">ч</span>
+                        <span style="color:#E61A7E;">е</span>
+                        <span style="color:#FF2D95;">м</span>
+                        <span style="color:#E61A7E;">у</span>
+                        <span style="color:#FF2D95; margin-left:3px;">м</span>
+                        <span style="color:#E61A7E;">ы</span>
+                    </a>
+                    <a href="#reviews" onclick="document.getElementById('reviews').scrollIntoView({ behavior: 'smooth' })" class="nav-link flex gap-[1px]">
+                        <span style="color:#FF2D95;">О</span>
+                        <span style="color:#E61A7E;">т</span>
+                        <span style="color:#FF2D95;">з</span>
+                        <span style="color:#E61A7E;">ы</span>
+                        <span style="color:#FF2D95;">в</span>
+                        <span style="color:#E61A7E;">ы</span>
+                    </a>
+                </nav>
+
+                <!-- Right side: Search + Cart -->
+                <div class="flex items-center gap-x-3">
+                    <!-- Search -->
+                    <div class="relative hidden md:block w-72">
+                        <input 
+                            type="text" 
+                            id="search-input"
+                            placeholder="Поиск композиций..." 
+                            class="w-full bg-gray-100 border-0 focus:bg-white focus:ring-1 focus:ring-pink-200 pl-11 py-2.5 text-sm rounded-3xl placeholder:text-gray-400 transition-all"
+                            oninput="handleSearch()"
+                        >
+                        <i class="fa-solid fa-search absolute left-4 top-3.5 text-gray-400"></i>
+                    </div>
+
+                    <!-- Cart Button -->
+                    <button 
+                        onclick="openCartSidebar()"
+                        class="relative flex items-center justify-center w-11 h-11 rounded-2xl hover:bg-gray-100 transition-colors group"
+                        aria-label="Открыть корзину"
+                    >
+                        <i class="fa-solid fa-shopping-bag text-xl text-gray-700 group-hover:text-[#FF2D95] transition-colors"></i>
+                        <span id="cart-count" 
+                              class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[10px] font-bold bg-[#FF2D95] text-white rounded-full shadow-sm">0</span>
+                    </button>
+
+                    <!-- Mobile menu -->
+                    <button class="md:hidden w-11 h-11 flex items-center justify-center text-gray-700" onclick="toggleMobileMenu()">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-[#F0F7FF]">
+        <!-- Background Image -->
+        <div class="absolute inset-0 overflow-hidden">
+            <img 
+                src="https://picsum.photos/id/1015/2000/1200" 
+                alt="Счастливая семья с яркими гелиевыми шарами"
+                class="absolute inset-0 w-full h-full object-cover"
+                style="object-position: center 40%;">
+            
+            <!-- Overlay для читаемости текста -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/35 via-black/25 to-black/45"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(#ffffff_0.7px,transparent_1px)] bg-[length:4px_4px] opacity-15"></div>
+        </div>
+
+        <div class="relative z-10 max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 pt-10 pb-14 text-center">
+            <div class="max-w-4xl mx-auto">
+                <div class="relative inline-flex flex-col items-center pt-6 mb-6 will-change-transform" 
+                     style="animation: floatBadge 3.8s ease-in-out infinite, gentleRock 5.5s ease-in-out infinite;">
+                    
+                    <div class="absolute -top-0.5 left-0 right-0 flex justify-between px-6 z-30">
+                        <!-- Balloon 1 (higher) -->
+                        <div class="relative flex flex-col items-center -mt-1">
+                            <div class="w-[15px] h-[18px] rounded-[50%_50%_45%_45%] bg-[#FF2D95] relative shadow-sm" style="box-shadow: inset 3px -3px 4px rgba(255,255,255,0.4), inset -2px 2px 3px rgba(0,0,0,0.15);">
+                                <div class="absolute top-[2px] left-[2px] w-[4px] h-[4px] rounded-full bg-white/40"></div>
+                            </div>
+                            <div class="w-[1px] h-5 bg-[#C8106A] rounded-full"></div>
+                        </div>
+                        <!-- Balloon 2 (lower) -->
+                        <div class="relative flex flex-col items-center mt-0.5">
+                            <div class="w-[15px] h-[18px] rounded-[50%_50%_45%_45%] bg-[#FFB800] relative shadow-sm" style="box-shadow: inset 3px -3px 4px rgba(255,255,255,0.4), inset -2px 2px 3px rgba(0,0,0,0.15);">
+                                <div class="absolute top-[2px] left-[2px] w-[4px] h-[4px] rounded-full bg-white/40"></div>
+                            </div>
+                            <div class="w-[1px] h-4 bg-[#CC8A00] rounded-full"></div>
+                        </div>
+                        <!-- Balloon 3 (higher) -->
+                        <div class="relative flex flex-col items-center -mt-1">
+                            <div class="w-[15px] h-[18px] rounded-[50%_50%_45%_45%] bg-[#4ECDC4] relative shadow-sm" style="box-shadow: inset 3px -3px 4px rgba(255,255,255,0.4), inset -2px 2px 3px rgba(0,0,0,0.15);">
+                                <div class="absolute top-[2px] left-[2px] w-[4px] h-[4px] rounded-full bg-white/40"></div>
+                            </div>
+                            <div class="w-[1px] h-5 bg-[#2A9A94] rounded-full"></div>
+                        </div>
+                        <!-- Balloon 4 (lower) -->
+                        <div class="relative flex flex-col items-center mt-1">
+                            <div class="w-[15px] h-[18px] rounded-[50%_50%_45%_45%] bg-[#FF2D95] relative shadow-sm" style="box-shadow: inset 3px -3px 4px rgba(255,255,255,0.4), inset -2px 2px 3px rgba(0,0,0,0.15);">
+                                <div class="absolute top-[2px] left-[2px] w-[4px] h-[4px] rounded-full bg-white/40"></div>
+                            </div>
+                            <div class="w-[1px] h-4 bg-[#C8106A] rounded-full"></div>
+                        </div>
+                        <!-- Balloon 5 (higher) -->
+                        <div class="relative flex flex-col items-center -mt-0.5">
+                            <div class="w-[15px] h-[18px] rounded-[50%_50%_45%_45%] bg-[#9B59B6] relative shadow-sm" style="box-shadow: inset 3px -3px 4px rgba(255,255,255,0.4), inset -2px 2px 3px rgba(0,0,0,0.15);">
+                                <div class="absolute top-[2px] left-[2px] w-[4px] h-[4px] rounded-full bg-white/40"></div>
+                            </div>
+                            <div class="w-[1px] h-4.5 bg-[#6B3D82] rounded-full"></div>
+                        </div>
+                        <!-- Balloon 6 (lower) -->
+                        <div class="relative flex flex-col items-center mt-0.5">
+                            <div class="w-[15px] h-[18px] rounded-[50%_50%_45%_45%] bg-[#45B7D1] relative shadow-sm" style="box-shadow: inset 3px -3px 4px rgba(255,255,255,0.4), inset -2px 2px 3px rgba(0,0,0,0.15);">
+                                <div class="absolute top-[2px] left-[2px] w-[4px] h-[4px] rounded-full bg-white/40"></div>
+                            </div>
+                            <div class="w-[1px] h-4 bg-[#2E8AA3] rounded-full"></div>
+                        </div>
+                        <!-- Balloon 7 (higher) -->
+                        <div class="relative flex flex-col items-center -mt-1">
+                            <div class="w-[15px] h-[18px] rounded-[50%_50%_45%_45%] bg-[#FF6B6B] relative shadow-sm" style="box-shadow: inset 3px -3px 4px rgba(255,255,255,0.4), inset -2px 2px 3px rgba(0,0,0,0.15);">
+                                <div class="absolute top-[2px] left-[2px] w-[4px] h-[4px] rounded-full bg-white/40"></div>
+                            </div>
+                            <div class="w-[1px] h-5 bg-[#CC4444] rounded-full"></div>
+                        </div>
+                    </div>
+
+                    <!-- Main Badge -->
+                    <div class="inline-flex items-center gap-x-2.5 bg-white/95 backdrop-blur-md px-6 py-2.5 rounded-3xl border border-white/80 shadow-[0_0_30px_rgba(255,45,149,0.4)]">
+                        <i class="fa-solid fa-balloon text-[#FF2D95]"></i>
+                        <span class="text-sm font-bold tracking-[1px] text-[#FF2D95]">ваш праздник начинается здесь</span>
+                    </div>
+                </div>
+
+                <h1 class="heading-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.1rem] leading-[0.96] tracking-tighter text-white mb-6 drop-shadow-lg">
+                    Яркие моменты<br>начинаются с шаров
+                </h1>
+                
+                <p class="max-w-md mx-auto text-xl md:text-2xl text-white/95 font-light tracking-tight mb-10">
+                    Премиальные гелиевые композиции для самых важных дней вашей семьи
+                </p>
+
+                <div class="flex justify-center">
+                    <button onclick="showContactOptions()"
+                            class="pill-btn group inline-flex items-center justify-center gap-x-3 bg-[#FF2D95] hover:bg-[#E61A7E] text-white px-10 py-4 rounded-3xl text-[15px] font-semibold shadow-xl shadow-pink-500/40 active:scale-[0.985] transition-all">
+                        <span>Связаться с нами</span>
+                        <i class="fa-solid fa-comments group-active:translate-x-0.5 transition"></i>
+                    </button>
+                </div>
+
+                <div class="mt-8 flex items-center justify-center gap-x-8 text-white/90 text-sm">
+                    <div class="flex items-center gap-x-2">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span>Более 1200 счастливых клиентов</span>
+                    </div>
+                    <div class="hidden sm:block w-px h-3.5 bg-white/40"></div>
+                    <div>4.98 <span class="text-white/70">/ 5</span> • 840 отзывов</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-y-1 text-white/70 text-xs tracking-[2px]">
+            <span>ПРОКРУТИТЕ</span>
+            <i class="fa-solid fa-chevron-down text-sm animate-bounce"></i>
+        </div>
+    </section>
+
+    <!-- Category Filters + Products -->
+    <section id="collections" class="max-w-screen-2xl mx-auto px-6 lg:px-10 pt-16 pb-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-y-4 mb-8">
+            <div>
+                <div class="uppercase tracking-[3px] text-xs font-semibold text-pink-600 mb-1">НАШИ КОЛЛЕКЦИИ</div>
+                <h2 class="section-header tracking-tighter">Выберите идеальный<br>повод для радости</h2>
+            </div>
+            <div class="text-gray-600 max-w-xs text-[15px]">
+                Более 80 готовых композиций и возможность создать индивидуальный дизайн
+            </div>
+        </div>
+
+        <!-- Visual Category Grid -->
+        <div class="mb-8" id="category-grid">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Product Grid -->
+        <div id="products-grid" 
+             class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 gap-y-8">
+            <!-- Populated dynamically by JavaScript -->
+        </div>
+        
+        <div class="text-center mt-8">
+            <button onclick="resetFilters()" 
+                    class="text-sm font-medium text-gray-500 hover:text-gray-700 flex items-center gap-x-2 mx-auto">
+                <i class="fa-solid fa-undo text-xs"></i>
+                <span>Сбросить все фильтры</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how" class="bg-white py-16 border-y border-gray-100">
+        <div class="max-w-screen-2xl mx-auto px-6 lg:px-10">
+            <div class="text-center mb-12">
+                <div class="uppercase tracking-[3px] text-xs font-semibold text-pink-600 mb-2">ПРОСТО И УДОБНО</div>
+                <h2 class="section-header tracking-tighter">Как это работает</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Step 1 -->
+                <div class="reveal group bg-[#FDF8F3] rounded-3xl p-8 transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mb-6 shadow-sm group-hover:shadow-md transition">
+                        <span class="text-3xl">1</span>
+                    </div>
+                    <h3 class="font-semibold text-2xl tracking-tight mb-3">Выберите композицию</h3>
+                    <p class="text-gray-600 leading-relaxed">Листайте каталог, фильтруйте по поводу и выбирайте идеальный вариант для вашего праздника.</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="reveal group bg-[#FDF8F3] rounded-3xl p-8 transition-all hover:-translate-y-1" style="transition-delay: 80ms">
+                    <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mb-6 shadow-sm group-hover:shadow-md transition">
+                        <span class="text-3xl">2</span>
+                    </div>
+                    <h3 class="font-semibold text-2xl tracking-tight mb-3">Мы быстро доставим</h3>
+                    <p class="text-gray-600 leading-relaxed">Наш курьер приедет в течение 1–2 часов. Фото-подтверждение перед отправкой.</p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="reveal group bg-[#FDF8F3] rounded-3xl p-8 transition-all hover:-translate-y-1" style="transition-delay: 160ms">
+                    <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mb-6 shadow-sm group-hover:shadow-md transition">
+                        <span class="text-3xl">3</span>
+                    </div>
+                    <h3 class="font-semibold text-2xl tracking-tight mb-3">Шары остаются красивыми</h3>
+                    <p class="text-gray-600 leading-relaxed">Мы используем только премиум гелий. Шары сохраняют форму и цвет минимум 2 дня.</p>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="reveal group bg-[#FDF8F3] rounded-3xl p-8 transition-all hover:-translate-y-1" style="transition-delay: 240ms">
+                    <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mb-6 shadow-sm group-hover:shadow-md transition">
+                        <span class="text-3xl">4</span>
+                    </div>
+                    <h3 class="font-semibold text-2xl tracking-tight mb-3">Наслаждайтесь моментом</h3>
+                    <p class="text-gray-600 leading-relaxed">Получите море эмоций и красивые фотографии. Мы всегда на связи и поможем с любым вопросом.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Почему ШАРОДУВЫ -->
+    <section id="why" class="max-w-screen-2xl mx-auto px-6 lg:px-10 py-16">
+        <div class="grid lg:grid-cols-12 gap-x-12 items-center">
+            <div class="lg:col-span-5 mb-10 lg:mb-0">
+                <div class="uppercase tracking-[3px] text-xs font-semibold text-pink-600 mb-3">НАШИ ПРЕИМУЩЕСТВА</div>
+                <h2 class="section-header tracking-tighter leading-none mb-5">Почему мамы выбирают<br>ШАРОДУВЫ</h2>
+                <p class="text-xl text-gray-600">Мы создаём не просто шары — мы помогаем сделать важные моменты по-настоящему яркими и запоминающимися.</p>
+            </div>
+            
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="reveal flex gap-4 bg-white p-6 rounded-3xl border border-gray-100 premium-shadow">
+                    <div class="shrink-0"><i class="fa-solid fa-truck-fast text-3xl text-[#FF2D95]"></i></div>
+                    <div>
+                        <div class="font-semibold text-lg">Доставка за 1–2 часа</div>
+                        <div class="text-gray-600 mt-1 text-[15px]">По всему Раменскому району и Жуковскому. Точное время — в день заказа.</div>
+                    </div>
+                </div>
+                <div class="reveal flex gap-4 bg-white p-6 rounded-3xl border border-gray-100 premium-shadow" style="transition-delay: 80ms">
+                    <div class="shrink-0"><i class="fa-solid fa-wind text-3xl text-[#FF2D95]"></i></div>
+                    <div>
+                        <div class="font-semibold text-lg">Шары летают 2+ дня</div>
+                        <div class="text-gray-600 mt-1 text-[15px]">Гарантируем качество гелия. Если шары опадут раньше — вернём деньги.</div>
+                    </div>
+                </div>
+                <div class="reveal flex gap-4 bg-white p-6 rounded-3xl border border-gray-100 premium-shadow" style="transition-delay: 160ms">
+                    <div class="shrink-0"><i class="fa-solid fa-camera text-3xl text-[#FF2D95]"></i></div>
+                    <div>
+                        <div class="font-semibold text-lg">Фото перед доставкой</div>
+                        <div class="text-gray-600 mt-1 text-[15px]">Отправляем фото готовой композиции, чтобы вы были уверены в результате.</div>
+                    </div>
+                </div>
+                <div class="reveal flex gap-4 bg-white p-6 rounded-3xl border border-gray-100 premium-shadow" style="transition-delay: 240ms">
+                    <div class="shrink-0"><i class="fa-solid fa-undo text-3xl text-[#FF2D95]"></i></div>
+                    <div>
+                        <div class="font-semibold text-lg">Легкий возврат и обмен</div>
+                        <div class="text-gray-600 mt-1 text-[15px]">30 дней на возврат. Меняем композицию, если что-то не подошло.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="bg-white py-16 border-y border-gray-100">
+        <div class="max-w-screen-2xl mx-auto px-6 lg:px-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+                <div>
+                    <div class="uppercase tracking-[3px] text-xs font-semibold text-pink-600 mb-1">ЛЮБОВЬ КЛИЕНТОВ</div>
+                    <h2 class="section-header tracking-tighter">Что говорят наши клиенты</h2>
+                </div>
+                <a href="#" class="hidden md:inline-flex items-center text-sm font-semibold text-pink-600 hover:text-pink-700 mt-3 md:mt-0">
+                    Смотреть все отзывы <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Review 1 -->
+                <div class="reveal bg-[#FDF8F3] rounded-3xl p-7 border border-gray-100">
+                    <div class="flex items-center gap-x-4 mb-5">
+                        <img src="https://picsum.photos/id/1005/48/48" class="w-12 h-12 rounded-2xl object-cover ring-2 ring-white" alt="Анна">
+                        <div>
+                            <div class="font-semibold">Анна Ковалёва</div>
+                            <div class="text-xs text-gray-500">Раменское • Мама двоих</div>
+                        </div>
+                    </div>
+                    <div class="flex text-amber-400 mb-3 text-sm">
+                        ★★★★★
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">"Заказали огромный фонтан на день рождения сына. Доставили ровно в срок, шары до сих пор летают через 3 дня! Очень красиво и качественно. Спасибо!"</p>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="reveal bg-[#FDF8F3] rounded-3xl p-7 border border-gray-100" style="transition-delay: 70ms">
+                    <div class="flex items-center gap-x-4 mb-5">
+                        <img src="https://picsum.photos/id/1011/48/48" class="w-12 h-12 rounded-2xl object-cover ring-2 ring-white" alt="Мария">
+                        <div>
+                            <div class="font-semibold">Мария Смирнова</div>
+                            <div class="text-xs text-gray-500">Жуковский • Свадьба</div>
+                        </div>
+                    </div>
+                    <div class="flex text-amber-400 mb-3 text-sm">
+                        ★★★★★
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">"Сделали потрясающую арку на нашу свадьбу. Всё было идеально: и цвета, и форма, и доставка. Гости до сих пор вспоминают эту красоту. Рекомендую от всей души!"</p>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="reveal bg-[#FDF8F3] rounded-3xl p-7 border border-gray-100" style="transition-delay: 140ms">
+                    <div class="flex items-center gap-x-4 mb-5">
+                        <img src="https://picsum.photos/id/1009/48/48" class="w-12 h-12 rounded-2xl object-cover ring-2 ring-white" alt="Елена">
+                        <div>
+                            <div class="font-semibold">Елена Морозова</div>
+                            <div class="text-xs text-gray-500">Раменское • Гендер пати</div>
+                        </div>
+                    </div>
+                    <div class="flex text-amber-400 mb-3 text-sm">
+                        ★★★★★
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">"Пастельная арка для гендер-пати получилась просто волшебной. Все гости были в восторге. Доставили быстро, сфотографировали перед отправкой. Спасибо большое!"</p>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="reveal bg-[#FDF8F3] rounded-3xl p-7 border border-gray-100" style="transition-delay: 210ms">
+                    <div class="flex items-center gap-x-4 mb-5">
+                        <img src="https://picsum.photos/id/1027/48/48" class="w-12 h-12 rounded-2xl object-cover ring-2 ring-white" alt="Ольга">
+                        <div>
+                            <div class="font-semibold">Ольга Петрова</div>
+                            <div class="text-xs text-gray-500">Жуковский • Выпускной</div>
+                        </div>
+                    </div>
+                    <div class="flex text-amber-400 mb-3 text-sm">
+                        ★★★★☆
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">"Композиция на выпускной 2026 получилась яркой и праздничной. Дочка была счастлива. Единственное — хотелось бы чуть больше розового, но в целом всё супер!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="max-w-screen-2xl mx-auto px-6 lg:px-10 py-20">
+        <div class="premium-gradient rounded-[3rem] px-8 md:px-16 py-14 text-white text-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(#ffffff_0.9px,transparent_1px)] bg-[length:4px_4px] opacity-10"></div>
+            
+            <div class="relative max-w-2xl mx-auto">
+                <div class="uppercase tracking-[4px] text-xs font-bold mb-3 opacity-90">ПРАЗДНИК НАЧИНАЕТСЯ ЗДЕСЬ</div>
+                <h2 class="heading-serif text-5xl md:text-6xl tracking-tighter mb-6 leading-none">Давайте сделаем<br>ваш день особенным</h2>
+                <p class="text-white/90 text-xl max-w-md mx-auto mb-9">Напишите нам — и мы подберём идеальную композицию под ваш бюджет и повод уже сегодня.</p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showContactOptions()" 
+                            class="pill-btn inline-flex items-center justify-center gap-x-3 bg-white text-gray-900 hover:bg-gray-100 px-10 py-[17px] rounded-3xl font-semibold text-[15px] shadow-xl active:scale-[0.985]">
+                        <i class="fa-solid fa-comments text-2xl text-[#FF2D95]"></i>
+                        <span>Связаться с нами</span>
+                    </button>
+                    
+                    <a href="tel:+79991234567" 
+                       class="pill-btn inline-flex items-center justify-center gap-x-3 border-2 border-white/70 hover:bg-white/10 px-9 py-[17px] rounded-3xl font-semibold text-[15px] active:scale-[0.985]">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+7 (999) 123-45-67</span>
+                    </a>
+                </div>
+                <div class="mt-6 text-xs opacity-75">Работаем ежедневно с 8:00 до 22:00 • Доставка по Раменскому району и Жуковскому</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 text-sm">
+        <div class="max-w-screen-2xl mx-auto px-6 lg:px-10">
+            <div class="grid md:grid-cols-12 gap-y-10">
+                
+                <!-- Информация -->
+                <div class="md:col-span-3">
+                    <div class="font-semibold text-white mb-4 tracking-wider text-xs">ИНФОРМАЦИЯ</div>
+                    <div class="space-y-1.5">
+                        <a href="#" class="block hover:text-white transition">О магазине</a>
+                        <a href="#" class="block hover:text-white transition">Доставка и Оплата</a>
+                        <a href="#" class="block hover:text-white transition">Политика конфиденциальности</a>
+                    </div>
+                </div>
+
+                <!-- Доставка -->
+                <div class="md:col-span-3">
+                    <div class="font-semibold text-white mb-4 tracking-wider text-xs">ДОСТАВКА</div>
+                    <div class="space-y-1.5">
+                        <div>Везём шары по Раменскому району и Жуковскому</div>
+                        <div>Доставка за 1–2 часа</div>
+                        <div>Самовывоз из Жуковского</div>
+                    </div>
+                </div>
+
+                <!-- Контакты -->
+                <div class="md:col-span-3">
+                    <div class="font-semibold text-white mb-4 tracking-wider text-xs">КОНТАКТЫ</div>
+                    <div class="space-y-1.5">
+                        <div>Интернет-магазин ШАРОДУВЫ</div>
+                        <div>ул. Чкалова, д. 6, г. Жуковский</div>
+                        <div>ул. Мясищева, д. 28/1, г. Жуковский</div>
+                        <a href="tel:+79267086374" class="block hover:text-white transition">+7 (926) 708-63-74</a>
+                        <a href="https://t.me/funshar_ru" class="block hover:text-white transition">Telegram: @funshar_ru</a>
+                    </div>
+                </div>
+
+                <!-- Мы в соцсетях -->
+                <div class="md:col-span-3">
+                    <div class="font-semibold text-white mb-4 tracking-wider text-xs">МЫ В СОЦСЕТЯХ</div>
+                    
+                    <!-- Social Icons -->
+                    <div class="flex gap-3 mb-6">
+                        <a href="https://vk.com/funshar_ru" class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/10 hover:bg-[#0077FF] hover:text-white transition-all hover:scale-110" title="ВКонтакте">
+                            <i class="fa-brands fa-vk text-lg"></i>
+                        </a>
+                        <a href="https://max.ru/funshar_ru" class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/10 hover:bg-[#00A0DC] hover:text-white transition-all hover:scale-110" title="MAX">
+                            <img src="max-icon.png" alt="MAX" class="w-5 h-5 rounded object-contain">
+                        </a>
+                        <a href="https://t.me/funshar_ru" class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/10 hover:bg-[#229ED9] hover:text-white transition-all hover:scale-110" title="Telegram">
+                            <i class="fa-brands fa-telegram text-lg"></i>
+                        </a>
+                        <a href="https://wa.me/79267086374" class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/10 hover:bg-[#25D366] hover:text-white transition-all hover:scale-110" title="WhatsApp">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-white/10 text-xs text-center md:text-left">
+                © 2026 ШАРОДУВЫ. Сделано с любовью к ярким моментам.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" onclick="if (event.target.id === 'product-modal') closeProductModal()" class="hidden fixed inset-0 z-[70] bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="modal bg-white w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] overflow-y-auto">
+            
+            <div class="grid md:grid-cols-2">
+                <!-- Media (Image or Video) -->
+                <div id="modal-media-container" class="relative bg-gray-100 overflow-hidden">
+                    <!-- Dynamic content injected by JS -->
+                    <button onclick="closeProductModal()" 
+                            class="absolute top-5 right-5 w-10 h-10 bg-white/95 hover:bg-white rounded-2xl flex items-center justify-center text-gray-600 shadow-sm transition z-10">
+                        <i class="fa-solid fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Content -->
+                <div class="p-6 md:p-10 flex flex-col">
+                    <div id="modal-category-badge" 
+                         class="inline-flex self-start text-xs font-semibold tracking-wider px-4 py-1 rounded-2xl bg-pink-100 text-pink-600 mb-4"></div>
+                    
+                    <h3 id="modal-name" class="font-bold text-4xl tracking-tighter leading-none"></h3>
+                    <div id="modal-price" class="mt-3 text-4xl font-semibold text-[#FF2D95]"></div>
+                    
+                    <div id="modal-desc" class="mt-6 text-[15.5px] text-gray-600 leading-relaxed"></div>
+                    
+                    <div class="mt-auto pt-8">
+                        <div class="flex items-center gap-x-3 mb-4">
+                            <button onclick="addCurrentProductToCart()" 
+                                    class="flex-1 pill-btn bg-[#FF2D95] hover:bg-[#E61A7E] active:bg-[#C8106A] text-white py-4 rounded-3xl font-semibold flex items-center justify-center gap-x-2 text-[15px]">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>Добавить в корзину</span>
+                            </button>
+                            
+                            <button onclick="quickTelegramFromModal()" 
+                                    class="flex-1 pill-btn border border-gray-300 hover:bg-gray-50 py-4 rounded-3xl font-semibold flex items-center justify-center gap-x-2 text-[15px]">
+                                <i class="fa-brands fa-telegram text-[#FF2D95]"></i>
+                                <span>В Telegram</span>
+                            </button>
+                        </div>
+                        
+                        <div class="text-center text-xs text-gray-500">Доставка за 1–2 часа • Фото перед отправкой • Гарантия 2+ дней</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Categories Modal -->
+    <div id="categories-modal" onclick="if (event.target.id === 'categories-modal') closeCategoriesModal()" 
+         class="hidden fixed inset-0 z-[75] bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="modal bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden">
+            
+            <div class="px-6 pt-6 pb-4 border-b flex items-center justify-between">
+                <div class="font-bold text-xl tracking-tight">Все категории</div>
+                <button onclick="closeCategoriesModal()" class="w-9 h-9 flex items-center justify-center text-gray-400 hover:text-gray-600">
+                    <i class="fa-solid fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-6">
+                <div id="all-categories-chips" class="flex flex-wrap gap-2.5">
+                    <!-- Чипы генерируются JS -->
+                </div>
+            </div>
+            
+            <div class="px-6 py-4 bg-gray-50 text-center text-xs text-gray-500 border-t">
+                Выберите категорию, чтобы отфильтровать товары
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="hidden fixed inset-y-0 right-0 z-[80] w-full max-w-md bg-white cart-sidebar translate-x-full">
+        <div class="flex flex-col h-full">
+            <!-- Header -->
+            <div class="px-6 pt-6 pb-4 border-b flex items-center justify-between">
+                <div>
+                    <div class="font-bold text-2xl tracking-tight">Ваша корзина</div>
+                    <div id="cart-items-count" class="text-sm text-gray-500">0 товаров</div>
+                </div>
+                <button onclick="closeCartSidebar()" class="w-9 h-9 flex items-center justify-center text-gray-400 hover:text-gray-600">
+                    <i class="fa-solid fa-times text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Items -->
+            <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-5 space-y-5 text-sm">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Promo + Totals -->
+            <div class="border-t px-6 py-5 bg-gray-50">
+                <!-- Promo Code -->
+                <div class="mb-5">
+                    <div class="flex gap-2">
+                        <input id="promo-input" type="text" placeholder="Промокод" 
+                               class="flex-1 border border-gray-200 focus:border-pink-300 rounded-2xl px-4 py-2.5 text-sm outline-none">
+                        <button onclick="applyPromoCode()" 
+                                class="px-6 rounded-2xl bg-white border border-gray-200 hover:bg-gray-100 font-medium text-sm">Применить</button>
+                    </div>
+                    <div id="promo-message" class="text-xs mt-1.5 h-4"></div>
+                </div>
+
+                <!-- Totals -->
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Итого</span>
+                        <span id="cart-subtotal" class="font-semibold"></span>
+                    </div>
+                    <div id="discount-row" class="hidden flex justify-between text-emerald-600">
+                        <span>Скидка по промокоду</span>
+                        <span id="discount-amount"></span>
+                    </div>
+                    <div class="pt-2 border-t flex justify-between text-lg font-bold">
+                        <span>К оплате</span>
+                        <span id="cart-total" class="text-[#FF2D95]"></span>
+                    </div>
+                </div>
+
+                <button onclick="checkout()" 
+                        class="mt-5 w-full pill-btn bg-[#FF2D95] hover:bg-[#E61A7E] active:bg-[#C8106A] text-white py-[15px] rounded-3xl font-semibold text-[15px] flex items-center justify-center gap-x-2">
+                    <span>Оформить заказ</span>
+                </button>
+                
+                <button onclick="quickTelegramOrder()" 
+                        class="mt-3 w-full text-center text-sm font-medium text-gray-600 hover:text-gray-800 flex items-center justify-center gap-x-2">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>Или заказать быстро в Telegram</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind configuration
+        function configureTailwind() {
+            document.documentElement.style.setProperty('--accent-pink', '#FF2D95');
+            
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            'serif-custom': ['Playfair Display', 'Georgia', 'serif']
+                        }
+                    }
+                }
+            };
+        }
+
+        // Products Data
+        // ==================== ТОВАРЫ ====================
+        // Чтобы добавить ВИДЕО вместо фото в карточке:
+        // 1. Добавьте поле video: "https://ваш-хостинг/видео-композиции.mp4"
+        // 2. Рекомендации: MP4, 5–8 секунд, зацикленное, H.264, 720p или ниже, размер < 2–3 МБ
+        // 3. Видео будет автоматически проигрываться без звука в карточках (премиум-эффект)
+        // 4. В модальном окне видео будет с управлением (controls)
+        const products = [
+            {
+                id: 1,
+                name: "Большая композиция «Сердце»",
+                price: 15000,
+                category: "Для Влюбленных",
+                popular: true,
+                desc: "Романтичная большая сердце из 50+ шаров. Идеально для признаний, свадеб и юбилеев. Нежные оттенки розового и белого.",
+                image: "https://picsum.photos/id/201/600/700",
+                // ЗАМЕНИТЕ на реальное видео вашей композиции (MP4, 5–10 сек, зацикленное)
+                video: "https://assets.mixkit.co/videos/preview/344/344-small.mp4"
+            },
+            {
+                id: 2,
+                name: "Радужная цифра «15»",
+                price: 7500,
+                category: "Сет с цифрой",
+                popular: true,
+                desc: "Яркая объёмная цифра из шаров в радужных цветах. Станет центром внимания на любом празднике.",
+                image: "https://picsum.photos/id/251/600/700"
+            },
+            {
+                id: 3,
+                name: "Пастельная арка для гендер-пати",
+                price: 35000,
+                category: "Для Новорожденных",
+                popular: false,
+                desc: "Нежная большая арка в пастельных тонах. Идеальное решение для определения пола малыша.",
+                image: "https://picsum.photos/id/133/600/700",
+                video: "https://assets.mixkit.co/videos/preview/1173/1173-small.mp4"
+            },
+            {
+                id: 4,
+                name: "Композиция «Единорог» для детей",
+                price: 13000,
+                category: "Для Новорожденных",
+                popular: true,
+                desc: "Волшебная композиция с единорогом и радугой. Дети в восторге! 40+ шаров.",
+                image: "https://picsum.photos/id/160/600/700"
+            },
+            {
+                id: 5,
+                name: "Элегантная свадебная арка",
+                price: 40000,
+                category: "Шары под потолок",
+                popular: false,
+                desc: "Классическая белоснежная арка с акцентами из роз и золота. Для самых важных дней.",
+                image: "https://picsum.photos/id/180/600/700"
+            },
+            {
+                id: 6,
+                name: "Мини-букет «Просто так»",
+                price: 3800,
+                category: "Наборы шаров базовые",
+                popular: true,
+                desc: "Нежный букет из 9 шаров в красивой упаковке. Отличный подарок без повода.",
+                image: "https://picsum.photos/id/312/600/700"
+            },
+            {
+                id: 7,
+                name: "Корпоративный набор (10 шаров)",
+                price: 14900,
+                category: "Наборы шаров базовые",
+                popular: false,
+                desc: "Набор шаров с логотипом компании. Отлично подходит для открытия, юбилея фирмы и мероприятий.",
+                image: "https://picsum.photos/id/29/600/700"
+            },
+            {
+                id: 8,
+                name: "Композиция на выпускной 2026",
+                price: 18500,
+                category: "Для Новорожденных",
+                popular: true,
+                desc: "Яркая и торжественная композиция с цифрой и поздравлениями. Для выпускников и их родителей.",
+                image: "https://picsum.photos/id/251/600/700"
+            },
+            {
+                id: 9,
+                name: "Большой набор «Love is...»",
+                price: 22000,
+                category: "Для Влюбленных",
+                popular: false,
+                desc: "Большой романтический набор из сердец и надписей. Идеально для свиданий и предложений руки и сердца.",
+                image: "https://picsum.photos/id/201/600/700"
+            },
+            {
+                id: 10,
+                name: "Розово-золотой фонтан на день рождения",
+                price: 9800,
+                category: "Фонтаны из шаров",
+                popular: true,
+                desc: "Пышный фонтан в нежных розово-золотых тонах. Классика для женских дней рождения.",
+                image: "https://picsum.photos/id/133/600/700",
+                video: "https://assets.mixkit.co/videos/preview/344/344-small.mp4"
+            },
+            {
+                id: 11,
+                name: "Синий и серебряный «Для него»",
+                price: 11500,
+                category: "Для Влюбленных",
+                popular: false,
+                desc: "Стильная мужская композиция в синих и серебряных оттенках. Отличный подарок для мужчины.",
+                image: "https://picsum.photos/id/160/600/700"
+            },
+            {
+                id: 12,
+                name: "Нежный букет «Для неё»",
+                price: 6900,
+                category: "Наборы шаров базовые",
+                popular: true,
+                desc: "Деликатный букет из 15 шаров в пастельных и розовых тонах. Для мам, жён и любимых.",
+                image: "https://picsum.photos/id/312/600/700"
+            },
+            {
+                id: 13,
+                name: "Яркая арка на день рождения",
+                price: 27500,
+                category: "Фонтаны из шаров",
+                popular: false,
+                desc: "Большая праздничная арка в ярких цветах. Идеально для детских и взрослых дней рождения.",
+                image: "https://picsum.photos/id/180/600/700"
+            },
+            {
+                id: 14,
+                name: "Поздравительная композиция",
+                price: 5500,
+                category: "Наборы шаров базовые",
+                popular: false,
+                desc: "Компактная и очень красивая композиция с поздравительной надписью. Универсальный подарок.",
+                image: "https://picsum.photos/id/29/600/700"
+            }
+        ];
+
+        let cart = [];
+        let currentFilter = "Популярное";
+        let currentSearchTerm = "";
+        let currentDiscount = 0;
+        let currentProductId = null;
+        let showAllCategories = false;
+
+        // Полный список твоих 20 категорий (точно как на скриншоте)
+        const allCategoryData = [
+            { name: "Наборы шаров базовые",        image: "https://picsum.photos/id/312/400/500", desc: "Простые и красивые базовые наборы" },
+            { name: "Базовый Премиум",             image: "https://picsum.photos/id/201/400/500", desc: "Премиальные наборы по приятной цене" },
+            { name: "Премиум шары",                image: "https://picsum.photos/id/180/400/500", desc: "Топовые композиции премиум-класса" },
+            { name: "Шары под потолок",           image: "https://picsum.photos/id/133/400/500", desc: "Красивые конструкции под потолок" },
+            { name: "Облака из 5 шаров без грузов", image: "https://picsum.photos/id/1005/400/500", desc: "Лёгкие облака из 5 шаров" },
+            { name: "Фонтаны из 7 шаров",          image: "https://picsum.photos/id/251/400/500", desc: "Яркие фонтаны из 7 шаров" },
+            { name: "Фонтаны из Шаров",            image: "https://picsum.photos/id/201/400/500", desc: "Пышные фонтаны и каскады" },
+            { name: "Для Девочек",                 image: "https://picsum.photos/id/1005/400/500", desc: "Нежные композиции для девочек" },
+            { name: "Для Мальчиков",               image: "https://picsum.photos/id/251/400/500", desc: "Яркие композиции для мальчиков" },
+            { name: "Для Нее",                     image: "https://picsum.photos/id/1011/400/500", desc: "Элегантные букеты для женщин" },
+            { name: "Для Него",                    image: "https://picsum.photos/id/160/400/500", desc: "Стильные наборы для мужчин" },
+            { name: "Шары Гигант",                 image: "https://picsum.photos/id/180/400/500", desc: "Огромные гигантские шары" },
+            { name: "Шары Гигант с надписями",     image: "https://picsum.photos/id/201/400/500", desc: "Гигантские шары с поздравлениями" },
+            { name: "Шары на движении",            image: "https://picsum.photos/id/251/400/500", desc: "Динамичные композиции" },
+            { name: "Сет с цифрой",                image: "https://picsum.photos/id/133/400/500", desc: "Яркие цифры и тематические сеты" },
+            { name: "1 Годик",                     image: "https://picsum.photos/id/312/400/500", desc: "Специальные наборы на 1 годик" },
+            { name: "Коробки с шарами",            image: "https://picsum.photos/id/1005/400/500", desc: "Красивые коробки с сюрпризом" },
+            { name: "Для Новорожденных",           image: "https://picsum.photos/id/133/400/500", desc: "Нежные наборы для малышей" },
+            { name: "Для Влюбленных",              image: "https://picsum.photos/id/201/400/500", desc: "Романтичные сердца и композиции" },
+            { name: "Пиротехника",                 image: "https://picsum.photos/id/180/400/500", desc: "Яркая пиротехника и эффекты" }
+        ];
+
+        // Initialize everything
+        function initializeStore() {
+            configureTailwind();
+            
+            // Render filter tabs
+            renderFilterTabs();
+            
+            // Render initial products (Popular)
+            filterAndRenderProducts();
+            
+            // Initialize card appearance observer (scroll-triggered staggered animation)
+            initCardObserver();
+            
+            // Update cart count
+            updateCartCount();
+            
+            // Setup parallax for hero
+            setupParallax();
+            
+            // Setup Intersection Observer for other reveal sections
+            setupScrollReveals();
+            
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") {
+                    const modal = document.getElementById('product-modal');
+                    const sidebar = document.getElementById('cart-sidebar');
+                    
+                    if (!modal.classList.contains('hidden')) {
+                        closeProductModal();
+                    } else if (!sidebar.classList.contains('translate-x-full')) {
+                        closeCartSidebar();
+                    }
+                }
+                
+                if (e.key === "/" && document.activeElement.tagName === "BODY") {
+                    e.preventDefault();
+                    document.getElementById('search-input').focus();
+                }
+            });
+            
+            // Initial search handler already bound in HTML
+            console.log('%c[ШАРОДУВЫ] Premium store initialized successfully', 'color:#FF2D95');
+        }
+
+        // Render visual category grid as beautiful cards (4 main + toggle "all")
+        function renderFilterTabs() {
+            const container = document.getElementById('category-grid');
+            container.innerHTML = '';
+            
+            // Определяем какие категории показывать
+            let categoriesToShow = allCategoryData;
+            
+            if (!showAllCategories) {
+                // Показываем только первые 4 (главные)
+                categoriesToShow = allCategoryData.slice(0, 4);
+            }
+            
+            // Сетка карточек (2 колонки на мобиле, 4 на десктопе)
+            const grid = document.createElement('div');
+            grid.className = `grid grid-cols-2 md:grid-cols-4 gap-4`;
+            
+            categoriesToShow.forEach(cat => {
+                const card = document.createElement('div');
+                const isActive = cat.name === currentFilter;
+                
+                card.className = `
+                    group relative bg-white rounded-3xl overflow-hidden border cursor-pointer transition-all duration-300
+                    ${isActive 
+                        ? 'border-[#FF2D95] shadow-xl shadow-pink-500/20 scale-[1.01]' 
+                        : 'border-gray-100 hover:border-pink-200 hover:shadow-xl hover:-translate-y-1'}
+                `;
+                
+                card.innerHTML = `
+                    <!-- Video placeholder 4:5 -->
+                    <div class="relative aspect-[4/5] bg-gray-100 overflow-hidden">
+                        <img 
+                            src="${cat.image}" 
+                            alt="${cat.name}"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        />
+                        
+                        <!-- Play icon overlay (заглушка видео) -->
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 transition-all">
+                            <div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play text-[#FF2D95] ml-0.5 text-xl"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- Badge "Видео" -->
+                        <div class="absolute top-3 right-3 px-2.5 py-0.5 bg-black/60 text-white text-[10px] font-semibold tracking-wider rounded-full flex items-center gap-x-1">
+                            <i class="fa-solid fa-video text-[9px]"></i>
+                            <span>ВИДЕО</span>
+                        </div>
+                        
+                        ${isActive ? `
+                        <div class="absolute top-3 left-3 px-3 py-1 bg-[#FF2D95] text-white text-xs font-bold tracking-wider rounded-2xl shadow-sm">
+                            ВЫБРАНО
+                        </div>` : ''}
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-4">
+                        <div class="font-semibold text-lg tracking-tight mb-1">${cat.name}</div>
+                        <div class="text-sm text-gray-500 line-clamp-2 leading-snug">${cat.desc}</div>
+                    </div>
+                `;
+                
+                // Click handler
+                card.onclick = () => {
+                    currentFilter = cat.name;
+                    currentSearchTerm = "";
+                    document.getElementById('search-input').value = "";
+                    filterAndRenderProducts();
+                    renderFilterTabs(); // обновляем активное состояние
+                };
+                
+                grid.appendChild(card);
+            });
+            
+            container.appendChild(grid);
+            
+            // Кнопка «Показать все / Скрыть»
+            const moreBtn = document.createElement('button');
+            moreBtn.className = `
+                mt-5 w-full flex items-center justify-center gap-x-2.5 
+                py-4 px-6 rounded-3xl border border-gray-200 hover:border-[#FF2D95] 
+                text-[#FF2D95] hover:text-[#E61A7E] font-semibold text-sm 
+                transition-all active:scale-[0.985] hover:bg-pink-50/50
+            `;
+            
+            if (showAllCategories) {
+                moreBtn.innerHTML = `
+                    <span>Скрыть остальные категории</span>
+                    <i class="fa-solid fa-chevron-up text-xs"></i>
+                `;
+                moreBtn.onclick = () => {
+                    showAllCategories = false;
+                    renderFilterTabs();
+                };
+            } else {
+                moreBtn.innerHTML = `
+                    <span>Показать все категории (${allCategoryData.length - 4} ещё)</span>
+                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                `;
+                moreBtn.onclick = () => {
+                    showAllCategories = true;
+                    renderFilterTabs();
+                };
+            }
+            
+            container.appendChild(moreBtn);
+        }
+
+        function openAllCategoriesModal() {
+            const modal = document.getElementById('categories-modal');
+            const chipsContainer = document.getElementById('all-categories-chips');
+            chipsContainer.innerHTML = '';
+
+            allCategories.forEach(cat => {
+                const chip = document.createElement('button');
+                chip.className = `px-5 py-2 text-sm font-medium rounded-2xl border transition-all ${
+                    cat === currentFilter 
+                        ? 'bg-[#FF2D95] text-white border-[#FF2D95]' 
+                        : 'bg-white border-gray-200 text-gray-700 hover:border-gray-300 active:bg-gray-50'
+                }`;
+                chip.textContent = cat;
+                chip.onclick = () => {
+                    currentFilter = cat;
+                    currentSearchTerm = "";
+                    document.getElementById('search-input').value = "";
+                    filterAndRenderProducts();
+                    closeCategoriesModal();
+                    renderFilterTabs(); // обновляем карточки на главной (чтобы показать активную если она в топ-4)
+                };
+                chipsContainer.appendChild(chip);
+            });
+
+            modal.style.display = 'flex';
+            modal.classList.remove('hidden');
+        }
+
+        function closeCategoriesModal() {
+            const modal = document.getElementById('categories-modal');
+            modal.style.transition = 'opacity 0.15s ease';
+            modal.style.opacity = '0';
+            
+            setTimeout(() => {
+                modal.style.opacity = '1';
+                modal.style.transition = '';
+                modal.style.display = 'none';
+                modal.classList.add('hidden');
+            }, 150);
+        }
+
+        function updateActiveTabStyles() {
+            const tabs = document.querySelectorAll('#filter-tabs button');
+            tabs.forEach(tab => {
+                if (tab.textContent === currentFilter) {
+                    tab.classList.add('active', 'bg-[#FF2D95]', 'text-white', 'border-[#FF2D95]');
+                    tab.classList.remove('bg-white', 'border-gray-200', 'text-gray-700');
+                } else {
+                    tab.classList.remove('active', 'bg-[#FF2D95]', 'text-white', 'border-[#FF2D95]');
+                    tab.classList.add('bg-white', 'border-gray-200', 'text-gray-700');
+                }
+            });
+        }
+
+        // Filter and render products
+        function filterAndRenderProducts() {
+            let filtered = [...products];
+            
+            // Category filter
+            if (currentFilter === "Популярное") {
+                filtered = filtered.filter(p => p.popular);
+            } else {
+                filtered = filtered.filter(p => p.category === currentFilter);
+            }
+            
+            // Search filter
+            if (currentSearchTerm.length > 1) {
+                const term = currentSearchTerm.toLowerCase();
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(term) || 
+                    p.desc.toLowerCase().includes(term)
+                );
+            }
+            
+            renderProductGrid(filtered);
+        }
+
+        function handleSearch() {
+            currentSearchTerm = document.getElementById('search-input').value.trim();
+            filterAndRenderProducts();
+        }
+
+        function resetFilters() {
+            currentFilter = "Популярное";
+            currentSearchTerm = "";
+            document.getElementById('search-input').value = "";
+            filterAndRenderProducts();
+            updateActiveTabStyles();
+        }
+
+        // Create single product card
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = `product-card group bg-white rounded-3xl overflow-hidden border border-gray-100 premium-shadow flex flex-col`;
+            card.setAttribute('data-product-id', product.id);
+            
+            const formattedPrice = product.price.toLocaleString('ru-RU');
+
+            // === MEDIA CONTAINER (video on hover or image) ===
+            const mediaContainer = document.createElement('div');
+            mediaContainer.className = `media-container relative aspect-[4/3.1] bg-gray-100`;
+
+            if (product.video) {
+                const video = document.createElement('video');
+                video.src = product.video;
+                video.className = 'w-full h-full object-cover';
+                video.muted = true;
+                video.loop = true;
+                video.playsInline = true;
+                video.preload = 'metadata';
+
+                // Play video only on hover (good for performance + UX)
+                card.addEventListener('mouseenter', () => video.play().catch(() => {}));
+                card.addEventListener('mouseleave', () => video.pause());
+
+                mediaContainer.appendChild(video);
+
+                const videoBadge = document.createElement('div');
+                videoBadge.className = `absolute bottom-3 right-3 px-2.5 py-0.5 bg-black/60 text-white text-[9px] font-semibold tracking-wider rounded-full flex items-center gap-x-1`;
+                videoBadge.innerHTML = `<i class="fa-solid fa-video text-[9px]"></i> <span>ВИДЕО</span>`;
+                mediaContainer.appendChild(videoBadge);
+
+            } else {
+                const img = document.createElement('img');
+                img.src = product.image;
+                img.className = 'w-full h-full object-cover';
+                img.alt = product.name;
+                img.loading = 'lazy';
+                mediaContainer.appendChild(img);
+            }
+
+            // Popular "ХИТ" badge
+            if (product.popular) {
+                const hitBadge = document.createElement('div');
+                hitBadge.className = `absolute top-4 left-4 px-3.5 py-1 bg-white/95 text-[10px] font-bold tracking-wider rounded-2xl shadow-sm flex items-center gap-x-1`;
+                hitBadge.innerHTML = `<i class="fa-solid fa-star text-amber-400 text-xs"></i> <span class="text-gray-700">ХИТ</span>`;
+                mediaContainer.appendChild(hitBadge);
+            }
+
+            // Telegram quick order button
+            const tgBtn = document.createElement('button');
+            tgBtn.className = `absolute top-4 right-4 w-9 h-9 bg-white/95 hover:bg-white rounded-2xl flex items-center justify-center text-[#FF2D95] shadow-sm transition active:scale-95`;
+            tgBtn.innerHTML = `<i class="fa-brands fa-telegram text-xl"></i>`;
+            tgBtn.title = 'Быстрый заказ в Telegram';
+            tgBtn.onclick = (e) => {
+                e.stopImmediatePropagation();
+                quickTelegramFromCard(product.id, e);
+            };
+            mediaContainer.appendChild(tgBtn);
+
+            card.appendChild(mediaContainer);
+
+            // === BOTTOM CONTENT ===
+            const bottom = document.createElement('div');
+            bottom.className = `p-5 flex flex-col flex-1`;
+            bottom.innerHTML = `
+                <div class="flex-1">
+                    <div class="font-semibold text-[17px] tracking-[-0.015em] leading-tight mb-1 pr-1">${product.name}</div>
+                    <div class="text-xs text-gray-500 line-clamp-2 leading-snug mb-3">${product.desc}</div>
+                </div>
+                
+                <div class="flex items-end justify-between mt-auto pt-3 border-t border-gray-100">
+                    <div>
+                        <div class="text-xs text-gray-500">от</div>
+                        <div class="font-bold text-2xl tracking-tighter text-gray-900">${formattedPrice} <span class="text-base font-medium">₽</span></div>
+                    </div>
+                    
+                    <button class="pill-btn px-6 py-2.5 text-sm bg-[#FF2D95] hover:bg-[#E61A7E] active:bg-[#C8106A] text-white rounded-2xl font-semibold flex items-center gap-x-2 transition-all shadow-lg shadow-pink-500/30">
+                        <span>В корзину</span>
+                    </button>
+                </div>
+            `;
+
+            // Add to cart button functionality
+            const addBtn = bottom.querySelector('button');
+            addBtn.onclick = (e) => {
+                e.stopImmediatePropagation();
+                addToCart(product.id, addBtn);
+            };
+
+            card.appendChild(bottom);
+
+            // Click on card opens modal (except buttons)
+            card.onclick = (e) => {
+                if (!e.target.closest('button')) {
+                    openProductModal(product.id);
+                }
+            };
+
+            return card;
+        }
+
+        // IntersectionObserver for staggered card appearance animation
+        let cardObserver = null;
+
+        function initCardObserver() {
+            if (cardObserver) cardObserver.disconnect();
+            
+            cardObserver = new IntersectionObserver((entries) => {
+                const visibleEntries = entries
+                    .filter(entry => entry.isIntersecting)
+                    .sort((a, b) => {
+                        // Sort by vertical position for natural top-to-bottom stagger
+                        return a.target.getBoundingClientRect().top - b.target.getBoundingClientRect().top;
+                    });
+                
+                visibleEntries.forEach((entry, i) => {
+                    const card = entry.target;
+                    
+                    // Stagger delay based on position in current viewport batch
+                    const delay = Math.min(i * 85, 380);
+                    
+                    setTimeout(() => {
+                        card.style.transition = 'opacity 0.65s cubic-bezier(0.23, 1, 0.32, 1), transform 0.65s cubic-bezier(0.23, 1, 0.32, 1)';
+                        card.style.transitionDelay = '0ms';
+                        card.classList.add('visible');
+                        
+                        // Optional subtle "pop" on first appearance
+                        card.style.transform = 'translateY(0) scale(1)';
+                    }, delay);
+                    
+                    cardObserver.unobserve(card);
+                });
+            }, {
+                threshold: 0.08,
+                rootMargin: "0px 0px -60px 0px"
+            });
+        }
+
+        function renderProductGrid(filteredProducts) {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+            
+            // Re-init observer when grid changes (filter/search)
+            initCardObserver();
+            
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 text-center">
+                        <i class="fa-solid fa-search text-4xl text-gray-300 mb-4"></i>
+                        <div class="font-medium">Ничего не найдено</div>
+                        <p class="text-sm text-gray-500 mt-1">Попробуйте изменить фильтры или поисковый запрос</p>
+                        <button onclick="resetFilters()" class="mt-4 text-sm px-5 py-2 rounded-2xl border">Сбросить фильтры</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredProducts.forEach((product, index) => {
+                const card = createProductCard(product);
+                grid.appendChild(card);
+                
+                // Make visible immediately on initial render / filter change
+                // (IntersectionObserver will handle scroll animation on subsequent views)
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0) scale(1)';
+                    card.classList.add('visible');
+                }, index * 40);
+            });
+            
+            // Small accessibility improvement: announce filter change to screen readers
+            if (document.getElementById('products-grid').getAttribute('aria-live') !== 'polite') {
+                grid.setAttribute('aria-live', 'polite');
+            }
+        }
+
+        // Add to cart with micro animations
+        function addToCart(productId, buttonElement = null) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            // Check if already in cart
+            const existing = cart.find(item => item.id === productId);
+            
+            if (existing) {
+                existing.qty = (existing.qty || 1) + 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            
+            updateCartCount();
+            
+            // Button micro animation
+            if (buttonElement) {
+                const originalText = buttonElement.innerHTML;
+                buttonElement.style.transition = 'all 0.2s ease';
+                buttonElement.innerHTML = `<span class="flex items-center gap-x-1.5"><i class="fa-solid fa-check"></i> Добавлено</span>`;
+                buttonElement.style.backgroundColor = '#10b981';
+                buttonElement.style.color = 'white';
+                
+                setTimeout(() => {
+                    if (buttonElement && buttonElement.parentNode) {
+                        buttonElement.style.backgroundColor = '';
+                        buttonElement.style.color = '';
+                        buttonElement.innerHTML = originalText;
+                    }
+                }, 1350);
+            }
+            
+            // Fly animation to cart
+            flyToCartAnimation(productId);
+            
+            // Optional: auto open cart after first add (disabled for better UX)
+            // if (cart.length === 1) setTimeout(openCartSidebar, 650);
+        }
+
+        function addCurrentProductToCart() {
+            if (!currentProductId) return;
+            const modal = document.getElementById('product-modal');
+            
+            addToCart(currentProductId);
+            
+            // Close modal after adding
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.style.display = 'none';
+            }, 420);
+        }
+
+        // Flying animation to cart icon
+        function flyToCartAnimation(productId) {
+            const cartIcon = document.getElementById('cart-icon') || document.querySelector('.fa-shopping-bag').parentElement;
+            const card = document.querySelector(`[data-product-id="${productId}"]`);
+            if (!cartIcon || !card) return;
+            
+            const imgContainer = card.querySelector('.img-container');
+            const rect = imgContainer.getBoundingClientRect();
+            const cartRect = cartIcon.getBoundingClientRect();
+            
+            const flyer = document.createElement('div');
+            flyer.style.cssText = `
+                position: fixed; 
+                left: ${rect.left + rect.width/2 - 28}px; 
+                top: ${rect.top + rect.height/2 - 28}px; 
+                width: 56px; 
+                height: 56px; 
+                z-index: 99999; 
+                pointer-events: none;
+                border-radius: 9999px;
+                overflow: hidden;
+                box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.2);
+            `;
+            
+            const product = products.find(p => p.id === productId);
+            flyer.innerHTML = `
+                <img src="${product.image}" style="width:100%; height:100%; object-fit:cover; transform: scale(0.75);" />
+            `;
+            
+            document.body.appendChild(flyer);
+            
+            const deltaX = cartRect.left + cartRect.width / 2 - (rect.left + rect.width / 2);
+            const deltaY = cartRect.top + cartRect.height / 2 - (rect.top + rect.height / 2);
+            
+            flyer.animate([
+                { 
+                    transform: 'translate(0, 0) scale(1)', 
+                    opacity: 1 
+                },
+                { 
+                    transform: `translate(${deltaX}px, ${deltaY}px) scale(0.25)`, 
+                    opacity: 0.2 
+                }
+            ], {
+                duration: 620,
+                easing: 'cubic-bezier(0.23, 1, 0.32, 1)'
+            }).onfinish = () => {
+                flyer.remove();
+                
+                // Bounce effect on cart icon
+                cartIcon.classList.add('animate-bounce');
+                setTimeout(() => {
+                    cartIcon.classList.remove('animate-bounce');
+                }, 650);
+            };
+        }
+
+        function updateCartCount() {
+            const countEl = document.getElementById('cart-count');
+            const totalItems = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+            countEl.textContent = totalItems;
+            
+            if (totalItems > 0) {
+                countEl.style.display = 'flex';
+            } else {
+                countEl.style.display = 'none';
+            }
+        }
+
+        // Open product modal
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            currentProductId = productId;
+            
+            const modal = document.getElementById('product-modal');
+            const mediaContainer = document.getElementById('modal-media-container');
+            const name = document.getElementById('modal-name');
+            const price = document.getElementById('modal-price');
+            const desc = document.getElementById('modal-desc');
+            const badge = document.getElementById('modal-category-badge');
+            
+            // Clear previous media
+            mediaContainer.innerHTML = '';
+            
+            if (product.video) {
+                // Video version
+                const video = document.createElement('video');
+                video.src = product.video;
+                video.className = 'w-full h-full object-cover aspect-[4/3] md:aspect-auto';
+                video.autoplay = true;
+                video.muted = true;
+                video.loop = true;
+                video.playsInline = true;
+                video.controls = true;
+                video.preload = 'metadata';
+                mediaContainer.appendChild(video);
+            } else {
+                // Image version
+                const img = document.createElement('img');
+                img.src = product.image;
+                img.alt = product.name;
+                img.className = 'w-full h-full object-cover aspect-[4/3] md:aspect-auto';
+                mediaContainer.appendChild(img);
+            }
+            
+            // Re-add close button on top
+            const closeBtn = document.createElement('button');
+            closeBtn.onclick = closeProductModal;
+            closeBtn.className = 'absolute top-5 right-5 w-10 h-10 bg-white/95 hover:bg-white rounded-2xl flex items-center justify-center text-gray-600 shadow-sm transition z-10';
+            closeBtn.innerHTML = '<i class="fa-solid fa-times text-xl"></i>';
+            mediaContainer.appendChild(closeBtn);
+            
+            name.textContent = product.name;
+            price.textContent = product.price.toLocaleString('ru-RU') + ' ₽';
+            desc.textContent = product.desc;
+            badge.textContent = product.category;
+            
+            modal.style.display = 'flex';
+            modal.classList.remove('hidden');
+            
+            // Focus trap (simple)
+            setTimeout(() => {
+                modal.querySelector('button').focus();
+            }, 300);
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.style.transition = 'opacity 0.15s ease';
+            modal.style.opacity = '0';
+            
+            setTimeout(() => {
+                modal.style.opacity = '1';
+                modal.style.transition = '';
+                modal.style.display = 'none';
+                modal.classList.add('hidden');
+                currentProductId = null;
+            }, 160);
+        }
+
+        function quickTelegramFromCard(productId, e) {
+            e.stopImmediatePropagation();
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const message = `Здравствуйте! Хочу заказать: ${product.name} (${product.price.toLocaleString('ru-RU')} ₽). Доставка в Раменское/Жуковский.`;
+            window.open(`https://t.me/funshar_ru?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function quickTelegramFromModal() {
+            if (!currentProductId) return;
+            const product = products.find(p => p.id === currentProductId);
+            if (!product) return;
+            
+            const message = `Здравствуйте! Хочу заказать: ${product.name} (${product.price.toLocaleString('ru-RU')} ₽).`;
+            window.open(`https://t.me/funshar_ru?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function quickTelegramOrder() {
+            const message = `Здравствуйте! Хочу сделать заказ гелиевых шаров в Раменском районе / Жуковском.`;
+            window.open(`https://t.me/funshar_ru?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Показать варианты связи (Telegram, MAX, VK, WhatsApp)
+        function showContactOptions() {
+            const modal = document.createElement('div');
+            modal.className = `fixed inset-0 z-[999] flex items-center justify-center bg-black/60 backdrop-blur-sm modal-fade`;
+            
+            modal.innerHTML = `
+                <div class="absolute inset-0" onclick="closeModalWithAnimation(this.closest('.fixed'))"></div>
+                <div class="relative bg-white rounded-3xl shadow-2xl p-6 sm:p-8 w-full max-w-sm mx-3 sm:mx-4 modal-content">
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="font-bold text-2xl tracking-tight">Как с вами связаться?</div>
+                        <button onclick="closeModalWithAnimation(this.closest('.fixed'))" class="text-3xl leading-none text-gray-400 hover:text-gray-600 transition-colors">×</button>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <!-- MAX (главный) -->
+                        <button onclick="window.open('https://max.ru/funshar_ru', '_blank'); closeModalWithAnimation(this.closest('.fixed'))" 
+                                class="w-full flex items-center gap-x-4 px-5 py-4 rounded-2xl border border-gray-200 hover:bg-gray-50 active:bg-gray-100 transition-all">
+                            <img src="max-icon.png" alt="MAX" class="w-8 h-8 rounded-lg object-contain">
+                            <div class="text-left">
+                                <div class="font-semibold">MAX</div>
+                                <div class="text-xs text-gray-500">Самый быстрый способ</div>
+                            </div>
+                        </button>
+
+                        <!-- Telegram -->
+                        <button onclick="quickTelegramOrder(); closeModalWithAnimation(this.closest('.fixed'))" 
+                                class="w-full flex items-center gap-x-4 px-5 py-4 rounded-2xl border border-gray-200 hover:bg-gray-50 active:bg-gray-100 transition-all">
+                            <i class="fa-brands fa-telegram text-3xl text-[#229ED9]"></i>
+                            <div class="text-left">
+                                <div class="font-semibold">Telegram</div>
+                                <div class="text-xs text-gray-500">Альтернатива MAX</div>
+                            </div>
+                        </button>
+
+                        <!-- VK -->
+                        <button onclick="window.open('https://vk.com/funshar_ru', '_blank'); closeModalWithAnimation(this.closest('.fixed'))" 
+                                class="w-full flex items-center gap-x-4 px-5 py-4 rounded-2xl border border-gray-200 hover:bg-gray-50 active:bg-gray-100 transition-all">
+                            <i class="fa-brands fa-vk text-3xl text-[#0077FF]"></i>
+                            <div class="text-left">
+                                <div class="font-semibold">ВКонтакте</div>
+                                <div class="text-xs text-gray-500">Написать в личные сообщения</div>
+                            </div>
+                        </button>
+
+                        <!-- WhatsApp -->
+                        <button onclick="window.open('https://wa.me/79991234567?text=Здравствуйте! Хочу заказать шары.', '_blank'); closeModalWithAnimation(this.closest('.fixed'))" 
+                                class="w-full flex items-center gap-x-4 px-5 py-4 rounded-2xl border border-gray-200 hover:bg-gray-50 active:bg-gray-100 transition-all">
+                            <i class="fa-brands fa-whatsapp text-3xl text-[#25D366]"></i>
+                            <div class="text-left">
+                                <div class="font-semibold">WhatsApp</div>
+                                <div class="text-xs text-gray-500">+7 (999) 123-45-67</div>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <div class="mt-6 text-center text-xs text-gray-500">
+                        Отвечаем в течение 10–15 минут
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Плавное закрытие модального окна с анимацией
+        function closeModalWithAnimation(modalElement) {
+            if (!modalElement) return;
+            
+            const content = modalElement.querySelector('.modal-content') || modalElement.querySelector('div:last-child');
+            
+            modalElement.style.transition = 'opacity 0.2s ease';
+            modalElement.style.opacity = '0';
+            
+            if (content) {
+                content.style.transition = 'all 0.2s cubic-bezier(0.23, 1, 0.32, 1)';
+                content.style.transform = 'scale(0.96) translateY(10px)';
+                content.style.opacity = '0';
+            }
+            
+            setTimeout(() => {
+                if (modalElement && modalElement.parentNode) {
+                    modalElement.parentNode.removeChild(modalElement);
+                }
+            }, 200);
+        }
+
+        // Cart Sidebar functions
+        function openCartSidebar() {
+            const sidebar = document.getElementById('cart-sidebar');
+            sidebar.style.display = 'block';
+            sidebar.classList.remove('translate-x-full');
+            sidebar.classList.add('translate-x-0');
+            
+            renderCartItems();
+        }
+
+        function closeCartSidebar() {
+            const sidebar = document.getElementById('cart-sidebar');
+            sidebar.classList.remove('translate-x-0');
+            sidebar.classList.add('translate-x-full');
+            
+            setTimeout(() => {
+                sidebar.style.display = 'none';
+            }, 380);
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items');
+            const countEl = document.getElementById('cart-items-count');
+            container.innerHTML = '';
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-64 text-center px-6">
+                        <i class="fa-solid fa-shopping-bag text-5xl text-gray-200 mb-5"></i>
+                        <div class="font-medium text-gray-500">Корзина пуста</div>
+                        <p class="text-sm text-gray-400 mt-1.5">Добавьте красивые композиции из каталога</p>
+                        <button onclick="closeCartSidebar()" class="mt-6 px-8 py-2 text-sm border rounded-2xl hover:bg-gray-50">Вернуться к выбору</button>
+                    </div>
+                `;
+                countEl.textContent = '0 товаров';
+                updateCartTotals();
+                return;
+            }
+            
+            let totalItems = 0;
+            
+            cart.forEach((item, index) => {
+                totalItems += item.qty || 1;
+                
+                const itemEl = document.createElement('div');
+                itemEl.className = `flex gap-4 bg-white border border-gray-100 p-3.5 rounded-2xl`;
+                
+                const itemTotal = item.price * (item.qty || 1);
+                
+                itemEl.innerHTML = `
+                    <div class="w-16 h-16 flex-shrink-0 rounded-xl overflow-hidden border border-gray-100">
+                        <img src="${item.image}" class="w-full h-full object-cover" alt="">
+                    </div>
+                    
+                    <div class="flex-1 min-w-0 pt-0.5">
+                        <div class="font-semibold leading-tight pr-6">${item.name}</div>
+                        <div class="text-[#FF2D95] font-bold mt-px">${item.price.toLocaleString('ru-RU')} ₽</div>
+                        
+                        <div class="flex items-center justify-between mt-3">
+                            <!-- Quantity controls -->
+                            <div class="flex items-center border border-gray-200 rounded-2xl">
+                                <button onclick="changeCartQty(${index}, -1)" class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-700 active:bg-gray-100 rounded-l-2xl">-</button>
+                                <div class="w-8 text-center text-sm font-semibold tabular-nums">${item.qty || 1}</div>
+                                <button onclick="changeCartQty(${index}, 1)" class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-700 active:bg-gray-100 rounded-r-2xl">+</button>
+                            </div>
+                            
+                            <div class="font-semibold tabular-nums">${itemTotal.toLocaleString('ru-RU')} ₽</div>
+                            
+                            <button onclick="removeFromCart(${index})" class="text-gray-400 hover:text-red-500 p-1 transition">
+                                <i class="fa-solid fa-trash-can text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(itemEl);
+            });
+            
+            countEl.textContent = `${totalItems} ${totalItems === 1 ? 'товар' : totalItems < 5 ? 'товара' : 'товаров'}`;
+            updateCartTotals();
+        }
+
+        function changeCartQty(index, delta) {
+            const item = cart[index];
+            if (!item) return;
+            
+            item.qty = (item.qty || 1) + delta;
+            
+            if (item.qty < 1) item.qty = 1;
+            
+            renderCartItems();
+            updateCartCount();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            renderCartItems();
+            updateCartCount();
+        }
+
+        let appliedPromoCode = null;
+
+        function applyPromoCode() {
+            const input = document.getElementById('promo-input');
+            const messageEl = document.getElementById('promo-message');
+            const code = input.value.trim().toUpperCase();
+            
+            if (!code) return;
+            
+            // Simple promo codes
+            if (code === 'ФАНШАР10' || code === 'FUNSHAR10') {
+                currentDiscount = 0.10;
+                appliedPromoCode = code;
+                messageEl.innerHTML = `<span class="text-emerald-600 font-medium">✓ Промокод применён! Скидка 10%</span>`;
+                input.value = '';
+            } else if (code === 'ПЕРВЫЙ' || code === 'FIRST') {
+                currentDiscount = 0.15;
+                appliedPromoCode = code;
+                messageEl.innerHTML = `<span class="text-emerald-600 font-medium">✓ Скидка 15% за первый заказ!</span>`;
+                input.value = '';
+            } else {
+                messageEl.innerHTML = `<span class="text-red-500">Промокод не найден</span>`;
+                setTimeout(() => {
+                    if (messageEl) messageEl.innerHTML = '';
+                }, 2200);
+                return;
+            }
+            
+            renderCartItems();
+        }
+
+        function updateCartTotals() {
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const totalEl = document.getElementById('cart-total');
+            const discountRow = document.getElementById('discount-row');
+            const discountAmountEl = document.getElementById('discount-amount');
+            
+            const subtotal = cart.reduce((sum, item) => sum + item.price * (item.qty || 1), 0);
+            
+            subtotalEl.textContent = subtotal.toLocaleString('ru-RU') + ' ₽';
+            
+            if (currentDiscount > 0 && cart.length > 0) {
+                const discountValue = Math.round(subtotal * currentDiscount);
+                const total = subtotal - discountValue;
+                
+                discountRow.classList.remove('hidden');
+                discountAmountEl.textContent = `−${discountValue.toLocaleString('ru-RU')} ₽`;
+                totalEl.textContent = total.toLocaleString('ru-RU') + ' ₽';
+            } else {
+                discountRow.classList.add('hidden');
+                totalEl.textContent = subtotal.toLocaleString('ru-RU') + ' ₽';
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            const total = document.getElementById('cart-total').textContent;
+            
+            const sidebar = document.getElementById('cart-sidebar');
+            
+            sidebar.innerHTML = `
+                <div class="flex flex-col h-full items-center justify-center text-center px-8">
+                    <div class="w-20 h-20 rounded-full bg-emerald-100 flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-check text-emerald-600 text-5xl"></i>
+                    </div>
+                    
+                    <div class="font-bold text-3xl tracking-tight mb-2">Спасибо за заказ!</div>
+                    <p class="text-gray-600 max-w-[260px]">Мы свяжемся с вами в течение 10 минут для подтверждения и уточнения деталей доставки.</p>
+                    
+                    <div class="mt-8 text-sm bg-white border border-gray-100 rounded-2xl p-5 w-full max-w-xs">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-500">Сумма заказа</span>
+                            <span class="font-semibold">${total}</span>
+                        </div>
+                        <div class="text-xs text-gray-400">Номер заказа: #FS${Date.now().toString().slice(-6)}</div>
+                    </div>
+                    
+                    <button onclick="finishCheckout()" class="mt-8 w-full max-w-xs pill-btn bg-[#FF2D95] text-white py-3.5 rounded-3xl font-semibold">
+                        Вернуться на главную
+                    </button>
+                </div>
+            `;
+        }
+
+        function finishCheckout() {
+            // Clear everything
+            cart = [];
+            currentDiscount = 0;
+            appliedPromoCode = null;
+            
+            const sidebar = document.getElementById('cart-sidebar');
+            sidebar.classList.add('translate-x-full');
+            sidebar.style.display = 'none';
+            
+            // Reset UI
+            setTimeout(() => {
+                updateCartCount();
+                // Re-render original sidebar content for next time
+                location.reload(); // Simple way to fully reset demo state
+            }, 380);
+        }
+
+        // Parallax effect for hero
+        function setupParallax() {
+            const heroBg = document.getElementById('hero-bg');
+            if (!heroBg) return;
+            
+            let ticking = false;
+            
+            function updateParallax() {
+                const scrolled = window.scrollY;
+                const rate = scrolled * 0.28;
+                
+                heroBg.style.transform = `translateY(${rate}px)`;
+                ticking = false;
+            }
+            
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(updateParallax);
+                    ticking = true;
+                }
+            }, { passive: true });
+            
+            // Initial position
+            setTimeout(() => {
+                heroBg.style.transition = 'transform 0.1s linear';
+            }, 800);
+        }
+
+        // Intersection Observer for scroll reveals
+        function setupScrollReveals() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            if (!('IntersectionObserver' in window)) {
+                reveals.forEach(el => el.classList.add('visible'));
+                return;
+            }
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: "0px 0px -40px 0px"
+            });
+            
+            reveals.forEach(el => observer.observe(el));
+        }
+
+        function updateFilterTabsAfterRender() {
+            // Re-attach if needed (currently handled in renderFilterTabs)
+        }
+
+        // Mobile menu (simple)
+        function toggleMobileMenu() {
+            const nav = document.createElement('div');
+            nav.className = `fixed inset-0 bg-black/60 z-[90] md:hidden`;
+            nav.innerHTML = `
+                <div class="bg-white w-4/5 max-w-xs h-full p-8" onclick="event.stopImmediatePropagation()">
+                    <div class="flex justify-between items-center mb-8">
+                        <div class="font-bold text-2xl tracking-tighter">ШАРОДУВЫ</div>
+                        <button class="text-3xl leading-none text-gray-400">&times;</button>
+                    </div>
+                    
+                    <div class="flex flex-col text-lg font-medium gap-y-1">
+                        <a href="#collections" class="py-3 border-b">Коллекции</a>
+                        <a href="#how" class="py-3 border-b">Как это работает</a>
+                        <a href="#why" class="py-3 border-b">Почему мы</a>
+                        <a href="#reviews" class="py-3 border-b">Отзывы</a>
+                    </div>
+                    
+                    <div class="mt-auto pt-8">
+                        <button onclick="quickTelegramOrder(); document.querySelector('.fixed.inset-0').remove()" 
+                                class="w-full flex items-center justify-center gap-x-2 bg-[#FF2D95] text-white py-3.5 rounded-2xl font-semibold">
+                            <i class="fa-brands fa-telegram"></i>
+                            <span>Написать в Telegram</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            nav.onclick = () => nav.remove();
+            document.body.appendChild(nav);
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            initializeStore();
+            
+            // Make sure cart count badge is correct initially
+            const countBadge = document.getElementById('cart-count');
+            if (countBadge) countBadge.style.display = 'none';
+            
+            // Bonus: prefill one item in demo mode (comment out in production)
+            // setTimeout(() => { cart.push({...products[0], qty:1}); updateCartCount(); }, 1800);
+        };
+
+        // Expose some functions for debugging / future extensions
+        window.ШАРОДУВЫ = { resetFilters, openCartSidebar, addToCart };
+
+        // === Конфетти Trail Cursor (Вариант 2) ===
+        function initConfettiCursor() {
+            const cursor = document.getElementById('custom-cursor');
+            if (!cursor) return;
+
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+            let posX = mouseX;
+            let posY = mouseY;
+
+            // Ribbon physics (летающая ленточка)
+            let ribbonX = posX;
+            let ribbonY = posY + 25;
+            let ribbonVelX = 0;
+            let ribbonVelY = 0;
+
+            const stiffness = 0.18;
+            const damping = 0.82;
+            const ribbonStiffness = 0.12;   // Ленточка более "ленивая"
+            const ribbonDamping = 0.85;
+
+            // Trail particles
+            let particles = [];
+
+            function createParticle(x, y) {
+                const colors = ['#FF2D95', '#FF6B6B', '#FFB800', '#4ECDC4', '#45B7D1', '#9B59B6'];
+                const p = document.createElement('div');
+                p.className = 'confetti-particle fixed pointer-events-none z-[99998]';
+                p.style.cssText = `
+                    width: 4px;
+                    height: 4px;
+                    border-radius: 50%;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    left: ${x}px;
+                    top: ${y}px;
+                    opacity: 0.85;
+                    box-shadow: 0 0 6px currentColor;
+                    transform: translate(-50%, -50%);
+                `;
+                document.body.appendChild(p);
+                return {
+                    el: p,
+                    x: x,
+                    y: y,
+                    vx: (Math.random() - 0.5) * 2.5,
+                    vy: (Math.random() - 0.5) * 2.5,
+                    life: 28 + Math.random() * 18
+                };
+            }
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+
+                // Create confetti trail
+                if (Math.random() > 0.35) {
+                    particles.push(createParticle(mouseX, mouseY));
+                }
+            });
+
+            function animate() {
+                // Smooth spring follow for balloon
+                const dx = mouseX - posX;
+                const dy = mouseY - posY;
+                posX += dx * stiffness;
+                posY += dy * stiffness;
+
+                cursor.style.left = `${posX}px`;
+                cursor.style.top = `${posY}px`;
+
+                // === Physics for ribbon (ленточка следует с задержкой + гравитация) ===
+                const ribbonTargetX = posX;
+                const ribbonTargetY = posY + 28; // точка крепления ленточки
+
+                const rDx = ribbonTargetX - ribbonX;
+                const rDy = ribbonTargetY - ribbonY;
+
+                ribbonVelX = ribbonVelX * ribbonDamping + rDx * ribbonStiffness;
+                ribbonVelY = ribbonVelY * ribbonDamping + rDy * ribbonStiffness + 0.6; // небольшая гравитация
+
+                ribbonX += ribbonVelX;
+                ribbonY += ribbonVelY;
+
+                // Применяем позицию и поворот ленточки
+                const ribbonEl = cursor.querySelector('.ribbon');
+                if (ribbonEl) {
+                    const deltaX = ribbonX - posX;
+                    const deltaY = ribbonY - (posY + 25);
+                    const angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI) - 90;
+
+                    ribbonEl.style.left = `calc(50% + ${deltaX * 0.3}px)`;
+                    ribbonEl.style.top = `25px`;
+                    ribbonEl.style.transform = `rotate(${angle}deg)`;
+                    ribbonEl.style.height = `${Math.max(14, Math.min(26, Math.hypot(deltaX, deltaY) * 0.7))}px`;
+                }
+
+                // Update particles
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.08; // gravity
+                    p.life--;
+                    p.el.style.left = `${p.x}px`;
+                    p.el.style.top = `${p.y}px`;
+                    p.el.style.opacity = (p.life / 35).toString();
+
+                    if (p.life <= 0) {
+                        p.el.remove();
+                        particles.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+
+            // Hover effects for balloon cursor
+            const interactive = document.querySelectorAll('button, a, .product-card, .filter-tab, .pill-btn, .category-card');
+            interactive.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                    // Make balloon a bit brighter on hover
+                    const balloon = cursor.querySelector('.balloon-body');
+                    if (balloon) balloon.style.backgroundColor = '#FF4DA8';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                    const balloon = cursor.querySelector('.balloon-body');
+                    if (balloon) balloon.style.backgroundColor = '#FF2D95';
+                });
+            });
+        }
+
+        // Инициализация Конфетти курсора
+        setTimeout(() => {
+            initConfettiCursor();
+        }, 400);
+    </script>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-[60] safe-area-bottom">
+        <div class="flex items-center justify-around h-16 px-2">
+            <a href="#hero" class="flex flex-col items-center justify-center text-xs text-gray-600 active:text-[#FF2D95]">
+                <i class="fa-solid fa-home text-xl mb-0.5"></i>
+                <span>Главная</span>
+            </a>
+            <a href="#collections" class="flex flex-col items-center justify-center text-xs text-gray-600 active:text-[#FF2D95]">
+                <i class="fa-solid fa-th-large text-xl mb-0.5"></i>
+                <span>Коллекции</span>
+            </a>
+            <button onclick="openCartSidebar()" class="flex flex-col items-center justify-center text-xs text-gray-600 active:text-[#FF2D95]">
+                <i class="fa-solid fa-shopping-bag text-xl mb-0.5"></i>
+                <span>Корзина</span>
+            </button>
+            <button onclick="quickTelegramOrder()" class="flex flex-col items-center justify-center text-xs text-[#FF2D95]">
+                <i class="fa-brands fa-telegram text-xl mb-0.5"></i>
+                <span>Telegram</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Balloon Cursor with Ribbon + Confetti Trail -->
+    <div id="custom-cursor" 
+         class="fixed top-0 left-0 pointer-events-none z-[99999] hidden md:block"
+         style="transform: translate(-50%, -50%); transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);">
+        
+        <!-- Balloon body -->
+        <div class="balloon-body relative w-[16px] h-[20px] rounded-[50%_50%_45%_45%] bg-[#FF2D95] shadow-[0_3px_8px_rgba(255,45,149,0.35)]"
+             style="box-shadow: 0 2px 8px rgba(255,45,149,0.35), inset 4px -4px 6px rgba(255,255,255,0.4), inset -2px 2px 5px rgba(0,0,0,0.15);">
+            
+            <!-- Shine / highlight on balloon -->
+            <div class="absolute top-[3px] left-[3px] w-[5px] h-[5px] rounded-full bg-white/45"></div>
+        </div>
+        
+        <!-- Knot -->
+        <div class="absolute left-1/2 top-[18px] -ml-[1px] w-[2.5px] h-[2.5px] bg-[#C8106A] rounded-full"></div>
+        
+        <!-- Ribbon / string (тоньше) -->
+        <div class="ribbon absolute left-1/2 top-[19px] -ml-[0.75px] w-[1.5px] bg-gradient-to-b from-[#C8106A] via-[#FF2D95] to-[#C8106A] rounded-full transition-none"
+             style="box-shadow: 0.5px 1.5px 2px rgba(0,0,0,0.25); transform-origin: top center;"></div>
+        
+        <!-- Small ribbon tail curl -->
+        <div class="absolute left-[7px] top-[35px] w-[4px] h-[2px] bg-[#C8106A] rounded-full"
+             style="transform: rotate(-22deg); box-shadow: 0 1px 1.5px rgba(0,0,0,0.2);"></div>
+        
+        <!-- Small confetti dot inside balloon (optional visual) -->
+        <div class="absolute top-[10px] right-[7px] w-[3px] h-[3px] bg-white/70 rounded-full"></div>
+    </div>
+</body>
+</html>
